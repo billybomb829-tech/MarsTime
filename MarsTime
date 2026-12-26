@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dateline</title>
+<meta name="claude:search" content="A broadsheet-style news site with Russia-Ukraine coverage, geopolitics, current affairs and finance. Readers filter by section and open stories. Includes live world clocks.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdfdfc;--ink:#121212;--mute:#5c5c5c;--line:#d5d5d2;--mark:#8c1d2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151618;--ink:#ececea;--mute:#a5a5a2;--line:#37393d;--mark:#f08794}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151618;--ink:#ececea;--mute:#a5a5a2;--line:#37393d;--mark:#f08794}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.55 "Source Serif 4",Georgia,serif}
+.wrap{max-width:76rem;margin:auto;padding:0 1.25rem 3rem}
+.ui,nav,small,#clocks,footer{font-family:"Libre Franklin",system-ui,sans-serif}
+#clocks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--mute);font-variant-numeric:tabular-nums}
+header{text-align:center;padding:1.25rem 0 .75rem}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.14;margin:0 0 .5rem}
+h1{font-size:clamp(2.6rem,10vw,6rem);font-weight:900;margin:0}
+a{color:inherit;text-decoration:none}
+h2 a:hover,h3 a:hover{color:var(--mark)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 2rem;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.45rem 0}
+button{font:600 .85rem "Libre Franklin",sans-serif;color:inherit;background:none;border:0;cursor:pointer;padding:.2rem 0}
+button[aria-pressed="true"]{color:var(--mark);box-shadow:0 2px var(--mark)}
+#front{display:grid;grid-template-columns:2.2fr 1fr;gap:2rem;padding-top:1.5rem}
+#lead h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+#lead p{font-size:1.2rem}
+#lead{border-right:1px solid var(--line);padding-right:2rem}
+.side article{border-bottom:1px solid var(--line);padding:0 0 1rem;margin-bottom:1rem}
+h3{font-size:1.3rem}
+#more{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0 2rem;border-top:3px double var(--ink);margin-top:1.5rem}
+#more article{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+p{margin:0 0 .75rem}
+small{color:var(--mute);font-size:.78rem}
+#story{max-width:44rem;margin:auto;padding-top:2rem;font-size:1.2rem;line-height:1.7}
+#story h2{font-size:clamp(2rem,6vw,3.2rem)}
+#story .src{color:var(--mark);text-decoration:underline}
+footer{margin-top:2rem;font-size:.8rem;color:var(--mute)}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+@media (max-width:48rem){#front{grid-template-columns:1fr}#lead{border:0;padding:0}}
+.wrap{max-width:none;padding:0 clamp(.75rem,2vw,2rem) 2rem}
+body{font-size:.95rem;line-height:1.4}
+header{padding:.5rem 0}
+h1{font-size:clamp(2.4rem,7vw,4.5rem)}
+#front{grid-template-columns:1fr 2fr;gap:1.25rem;padding-top:.75rem}
+#lead{padding-right:1.25rem}
+#lead h2{font-size:clamp(1.8rem,3vw,2.8rem)}
+#lead p{font-size:1.05rem}
+.side{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.25rem}
+.side article{margin:0 0 .6rem;padding-bottom:.4rem}
+#more{grid-template-columns:repeat(5,1fr);gap:0 1.25rem;margin-top:.5rem}
+#more article{padding:.6rem 0}
+h3{font-size:1.05rem}
+article p{margin-bottom:.3rem}
+@media (max-width:70rem){#more{grid-template-columns:repeat(3,1fr)}.side{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:48rem){#front{grid-template-columns:1fr}#lead{padding:0}#more,.side{grid-template-columns:repeat(2,1fr);gap:0 .75rem}#more p,.side p{display:none}h3{font-size:.95rem}}
+body{border-top:6px solid var(--mark)}
+h1{letter-spacing:-.01em}
+#brk{display:flex;gap:.75rem;align-items:center;margin-top:.6rem;background:#8c1d2c;color:#fff;padding:.5rem .8rem;font:600 .85rem "Libre Franklin",sans-serif}
+#brk b{background:#fff;color:#8c1d2c;padding:.1rem .5rem;white-space:nowrap}
+nav button{padding:.3rem .8rem;border-radius:2rem}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+article{--c:#8c1d2c}
+article[data-c="World"]{--c:#0f6e8c}
+article[data-c="Finance"]{--c:#1f7a4d}
+article[data-c="Current affairs"]{--c:#b5651d}
+article[data-c="Geopolitics"]{--c:#5b4b9a}
+article small{display:inline-block;background:var(--c);color:#fff;padding:.05rem .45rem;font-weight:600}
+.side article,#more article{border-top:3px solid var(--c);padding-top:.5rem;transition:background .15s}
+.side article:hover,#more article:hover{background:color-mix(in srgb,var(--c) 9%,transparent)}
+#lead article{background:linear-gradient(150deg,#14233b,#4a1622);color:#fff;padding:clamp(1.25rem,3vw,2.5rem);min-height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+#lead{border:0;padding:0}
+#lead small{align-self:flex-start}
+#lead h2 a:hover{color:#ffc9cf}
+header{background:radial-gradient(circle at 50% 0,#2b3f66,#0b1020 70%);color:#fff;padding:1.5rem 0 1rem;border-bottom:4px solid #d4a64a}
+header h1{background:linear-gradient(#fff3cf,#d4a64a);-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{color:#d9c79a}
+#brk{overflow:hidden}
+#brk b{position:relative;z-index:1}
+#brk span{white-space:nowrap;animation:run 30s linear infinite}
+#brk:hover span{animation-play-state:paused}
+@keyframes run{from{transform:translateX(60vw)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){#brk span{animation:none;white-space:normal}}
+.side article::before{content:"";display:block;height:5.5rem;margin-bottom:.6rem;background:radial-gradient(circle at 80% 25%,#ffffff55 0 1.2rem,transparent 1.25rem),repeating-linear-gradient(135deg,transparent 0 14px,#ffffff18 14px 28px),linear-gradient(135deg,var(--c),#0b1020)}
+#lead h2::after{content:"";display:block;width:5rem;height:5px;background:#d4a64a;margin-top:.8rem}
+#more article:hover,.side article:hover{box-shadow:0 8px 20px #0003}
+@media (max-width:48rem){.side article::before{height:3.5rem}}
+.side article::before{display:none}
+.art{display:block;width:100%;height:8rem;margin-bottom:.7rem}
+#lead .art{height:auto;aspect-ratio:16/9;margin-bottom:auto}
+#lead h2{margin-top:1.25rem}
+@media (max-width:48rem){.side .art{height:4.5rem}}
+#more .art{height:6.5rem}
+#story .art{height:auto;aspect-ratio:16/7;margin-bottom:1rem}
+@media (max-width:48rem){#more .art{height:4.5rem}}
+:root{--bg:#f6f1e4;--ink:#1e2230;--mute:#555b6e;--line:#cfc8b6}
+body{background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:28px 28px}
+header{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:1.25rem;box-shadow:6px 6px 0 var(--ink);margin:.9rem 0 1.2rem}
+header small{color:var(--mute)}
+header h1,header h1 a{background:none;color:var(--ink)}
+h1 span{display:inline-block;animation:drop .8s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*70ms)}
+h1 span:hover{color:#d9481f;transform:translateY(-.12em) rotate(-6deg)}
+h1 i{display:inline-block;width:.38em;height:.38em;margin-left:.1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a6b,#c23a17);animation:hop 1.6s ease-in-out infinite alternate}
+@keyframes drop{from{opacity:0;transform:translateY(-1em)}}
+@keyframes hop{to{transform:translateY(-.55em)}}
+nav{border:0;gap:.6rem}
+nav button{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--bg)}
+nav button b{margin-left:.45rem;padding:0 .4rem;border-radius:1rem;background:#d9481f;color:#fff}
+#brk{border:2px solid var(--ink);border-radius:2rem;margin-top:1rem}
+.side article,#more article,#lead article{border:2px solid var(--ink);border-top-width:2px;border-radius:1rem;box-shadow:4px 4px 0 var(--ink);padding:.75rem;margin-bottom:1rem;transition:transform .15s,box-shadow .15s}
+#lead article{padding:1.5rem}
+.side article:hover,#more article:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--c)}
+.art{border-radius:.6rem}
+#more{border:0;gap:0 1rem}
+@media (prefers-reduced-motion:reduce){h1 span,h1 i{animation:none}}
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;700&display=swap');
+:root{--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1d2028}}
+:root[data-theme="dark"]{--card:#1d2028}
+body{border:0;background-image:none;font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+header{border-width:4px;border-radius:1.5rem;box-shadow:none;text-align:left;padding:2rem clamp(1rem,4vw,2.5rem);margin-top:.75rem;background-image:linear-gradient(color-mix(in srgb,var(--ink) 8%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 8%,transparent) 1px,transparent 1px);background-size:40px 40px}
+header h1{text-align:center;font-size:clamp(2.6rem,10vw,8rem);font-weight:800;border-bottom:4px solid var(--ink);margin-bottom:1rem;background-image:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 10rem);background-position:bottom;background-size:100% 14px;background-repeat:no-repeat}
+h1 i{background:#ff6a13}
+.tagline{font:800 clamp(1.5rem,4vw,3rem)/1.2 Unbounded,system-ui,sans-serif;max-width:20ch;margin:1.5rem 0 .75rem}
+header .go{display:inline-block;background:var(--ink);color:var(--bg);border-radius:3rem;padding:.7rem 1.4rem;font-weight:700}
+nav button{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;border:0;box-shadow:none;border-radius:.9rem;padding:.55rem .8rem;text-align:left;color:#12142a;background:#ff7a1a}
+nav button b{background:none;color:inherit;margin:0;padding:0;font:800 1.35rem Unbounded,sans-serif}
+nav button:nth-child(2){background:#ff6b6b}nav button:nth-child(3){background:#5aa9ff}nav button:nth-child(4){background:#bd8cff}nav button:nth-child(5){background:#ffb300}nav button:nth-child(6){background:#29cc63}
+nav button[aria-pressed="true"]{background:#12142a;color:#fff}
+:root[data-theme="dark"] nav button[aria-pressed="true"]{outline:3px solid #fff}
+#front{grid-template-columns:1fr;gap:0}
+#lead{padding:0;border:0}
+.side,#more{grid-template-columns:repeat(3,1fr);gap:0 1.25rem;border:0}
+article{--c:#ff7a1a}
+article[data-c="World"]{--c:#5aa9ff}
+article[data-c="Geopolitics"]{--c:#bd8cff}
+article[data-c="Current affairs"]{--c:#ffb300}
+article[data-c="Finance"]{--c:#29cc63}
+.side article,#more article,#lead article{position:relative;background:var(--card);color:var(--ink);border:4px solid var(--c);border-radius:1.25rem;box-shadow:none;margin:2.2rem 0 0;padding:.6rem .6rem 1rem;min-height:0;justify-content:flex-start}
+article small,#lead small{position:absolute;bottom:100%;left:1.2rem;background:var(--c);color:#12142a;border-radius:.8rem .8rem 0 0;padding:.3rem .9rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.side article:hover,#more article:hover{background:var(--card);transform:translateY(-6px);box-shadow:0 14px 28px #0003}
+.side .art,#more .art{height:auto;aspect-ratio:16/10;border-radius:.8rem}
+#lead .art{aspect-ratio:16/6;margin:0;border-radius:.8rem}
+#lead h2::after{display:none}
+#lead h2 a:hover{color:var(--mark)}
+article h2,article h3,article p{padding:0 .5rem}
+@media (min-width:64rem){.wrap{padding-left:11rem}nav{position:fixed;left:.75rem;top:calc(.75rem + env(safe-area-inset-top,0px));width:9.25rem;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;padding:0;max-height:calc(100% - 1.5rem);overflow:auto;z-index:5}nav button{flex:none;min-height:5rem}}
+@media (max-width:70rem){.side,#more{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:40rem){.side,#more{grid-template-columns:1fr}.side p,#more p{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="clocks"></div>
+<header><h1><a href="#home" aria-label="MarsTime"><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">s</span><span style="--i:4">T</span><span style="--i:5">i</span><span style="--i:6">m</span><span style="--i:7">e</span><i></i></a></h1><small>Friday, 25 December 2026</small><p class="tagline">World, power and money, made easy to follow.</p><a class="go" href="#truce">Read the top story →</a></header>
+<nav id="nav" aria-label="Sections"></nav>
+<a id="brk" href="#truce"><b>Top story</b><span>Christmas ceasefire: Russia and Ukraine trade accusations of violations • US and China extend trade truce by six months • Funeral bombing in north-west Pakistan • Asian shares rise after Wall Street tech rally</span></a>
+<main><div id="page"><div id="front"><div id="lead"></div><div class="side" id="side"></div></div><div id="more"></div></div><div id="story" hidden></div></main>
+<footer>News items are short summaries as of 25 December 2026, with links to sources. Explainers are sample background pieces.</footer>
+</div>
+<script>
+const AJ=['Al Jazeera','https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes'],
+NPR=['NPR','https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire'],
+PBS=['PBS / AP','https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire'],
+R='Russia–Ukraine';
+const G=['Globe TV','https://globetv.app/news/world-news-24-hours-december-25-2026'],TV=['India TV','https://www.indiatvnews.com/business/markets/24-december-2026-stock-market-updates-sensex-in-green-nifty-near-25-500-amid-positive-global-cues-2026-12-24-1062698'],BS=['Business Standard','https://www.business-standard.com/economy'],CI=['CareerIndia','https://www.careerindia.com/news/school-assembly-news-headlines-today-december-25-2026-national-international-sports-news-070657.html'];
+const posts=[
+{id:'truce',cat:R,title:'A Christmas truce takes hold, with accusations from both sides',dek:'The 48-hour, US-brokered pause has seen no major assaults, though Kyiv and Moscow each say the other has broken it.',body:['The ceasefire began on Wednesday at 21:01 GMT. President Volodymyr Zelenskyy said most of the front was calm, with no missile strikes or large drone attacks recorded early on Thursday.','Ukraine’s military reported more than 100 Russian violations. Russia’s Defence Ministry said Ukrainian forces had kept attacking its positions.'],src:[AJ,PBS]},
+{id:'strikes',cat:R,title:'Deadly barrage came hours before the guns paused',dek:'A Russian attack ahead of the truce killed at least 17 people in Ukraine, AP reported.',body:['The hours-long barrage hit before the ceasefire took effect. Early casualty counts differ between reports.'],src:[PBS]},
+{id:'holidays',cat:R,title:'Two more holiday pauses are planned',dek:'Further 48-hour ceasefires are set around New Year and Orthodox Christmas.',body:['This week’s pause is the first of three. Ukraine and its allies have called for a longer truce.'],src:[NPR]},
+{id:'talks',cat:R,title:'Peace talks still show little movement',dek:'The holiday truces have not brought a permanent settlement much closer.',body:['US-led negotiations have made little progress towards ending the war. Mr Zelenskyy has said teams are working on another prisoner swap.'],src:[AJ,NPR]},
+{id:'swap',cat:R,title:'Biggest prisoner swap of the war precedes truce',dek:'The two sides exchanged captives shortly before the holiday pause.',body:['AP reported it as the largest exchange of the war. Mr Zelenskyy said teams are working on another.'],src:[PBS,NPR]},
+{id:'macron',cat:R,title:'Macron takes issue with Trump on Ukraine',dek:'The French leader pushed back as Mr Zelenskyy sought missile defence help in Paris.',body:['AP reported the rebuke over the US president’s remarks on Ukraine.'],src:[PBS]},
+{id:'trade',cat:'World',title:'US and China stretch trade truce by six months',dek:'Tariffs stay low and some export curbs, including on rare earths, ease.',body:['The extension keeps the pause between the two largest economies running for another half year.'],src:[G]},
+{id:'pak',cat:'World',title:'Funeral bombing in north-west Pakistan kills at least 27',dek:'A suicide attack has renewed security concerns.',body:['The toll is as reported on 25 December and may change.'],src:[G]},
+{id:'aus',cat:'World',title:'Storms hit south-east Australia on Christmas',dek:'Strong winds and heavy rain swept the region.',body:['The weather arrived on Christmas Day.'],src:[G]},
+{id:'asia',cat:'Finance',title:'Asian shares rise after tech rally on Wall Street',dek:'Investors also welcomed the US–China truce.',body:['This was the picture in early trade on 24 December.'],src:[TV]},
+{id:'nifty',cat:'Finance',title:'Indian markets open weak on 24 December',dek:'More stocks fell than rose on the NSE in early trade.',body:['Investors were looking for sustained buying amid volatility.'],src:[TV]},
+{id:'fdi',cat:'Finance',title:'FDI paperwork eased for land-border investors',dek:'Disclosure items for eligible investments drop from 25 to 17.',body:['The revised DPIIT procedure is meant to simplify compliance.'],src:[BS]},
+{id:'up',cat:'Current affairs',title:'UP’s ₹80,000 crore extra budget leans on welfare',dek:'It could wipe out the state’s projected revenue surplus for FY27.',body:['Women’s welfare and social spending are priorities.'],src:[BS]},
+{id:'mine',cat:'Current affairs',title:'All 10 accused held over Asansol mine blast',dek:'A mining firm director and general manager are among them.',body:['The blast was on 13 December; India TV reported a death toll of 42.'],src:[TV]},
+{id:'cat',cat:'Current affairs',title:'CAT 2026 results announced',dek:'Twelve candidates scored the 100th percentile.',body:['The figure is as reported on 25 December.'],src:[CI]},
+{id:'oil',cat:'Finance',title:'Explainer: why oil prices move the rupee',dek:'India imports most of its crude and pays largely in dollars.',body:['Costlier oil raises demand for dollars, which can weigh on the rupee.']},
+{id:'fiscal',cat:'Finance',title:'Explainer: what a fiscal deficit means',dek:'The gap a government fills by borrowing.',body:['It is total spending minus total receipts other than borrowing.']},
+{id:'nato',cat:'Geopolitics',title:'Explainer: what NATO’s Article 5 says',dek:'An attack on one member is treated as an attack on all.',body:['Each member then takes the action it considers necessary, which need not be military.']},
+{id:'veto',cat:'Geopolitics',title:'Explainer: the Security Council veto',dek:'Five permanent members can block a resolution.',body:['They are China, France, Russia, the United Kingdom and the United States.']},
+{id:'chokepoints',cat:'Geopolitics',title:'Why narrow sea lanes shape big-power politics',dek:'A few straits give geography a vote in world trade.',body:['Hormuz, Malacca and Bab el-Mandeb are passages ships cannot easily avoid. Tension near one moves insurers, traders and navies.']},
+{id:'repo',cat:'Finance',title:'The repo rate, explained through your EMI',dek:'How a central bank decision reaches a household loan.',body:['It is the rate at which the Reserve Bank of India lends to banks against securities. Loans linked to it change on their reset dates.']},
+{id:'bills',cat:'Current affairs',title:'How a bill becomes law in India',dek:'From introduction to assent, without jargon.',body:['Both Houses of Parliament debate and pass a bill before it goes to the President. Money bills follow a different route.']}
+];
+const $=id=>document.getElementById(id);let cat='All';
+const S=(a,b,d)=>`<svg class="art" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${a.slice(1)}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#g${a.slice(1)})" d="M0 0h320v140H0z"/>${d}</svg>`;
+const art={
+truce:S('#101c3d','#5a2a4a','<g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="100" cy="18" r="1.5"/><circle cx="250" cy="25" r="2"/><circle cx="290" cy="60" r="1.5"/><circle cx="70" cy="70" r="1.5"/></g><circle cx="160" cy="55" r="34" fill="#ffd27a" opacity=".25"/><path d="M160 34q14 20 0 30q-14-10 0-30" fill="#ffc34d"/><path d="M150 66h20v50h-20z" fill="#f4ead2"/><path d="M0 118q80-22 160 0t160-4v26H0z" fill="#e8eef8"/>'),
+strikes:S('#1b1d2b','#8a3b2a','<circle cx="250" cy="40" r="18" fill="#ffd9a0"/><g fill="#777" opacity=".6"><circle cx="96" cy="62" r="16"/><circle cx="112" cy="44" r="20"/><circle cx="134" cy="24" r="24"/></g><path d="M0 140V100h30V70h35v40h25V82l18 10 12-14v32h40V60h30v50h35V88h30V72h30v38h35v30z" fill="#0a0b12"/>'),
+holidays:S('#14324a','#2f6f73','<rect x="100" y="25" width="120" height="95" rx="6" fill="#fff"/><path d="M100 31q0-6 6-6h108q6 0 6 6v18H100z" fill="#b3263c"/><g fill="#ccd"><path d="M112 60h20v16h-20zM140 60h20v16h-20zM168 60h20v16h-20zM196 60h14v16h-14zM112 86h20v16h-20z"/></g><path d="M140 86h20v16h-20zM168 86h20v16h-20z" fill="#d4a64a"/>'),
+talks:S('#2a2140','#6b4a6e','<g fill="#120d1f"><circle cx="70" cy="55" r="17"/><path d="M42 120V95q28-30 56 0v25z"/><circle cx="250" cy="55" r="17"/><path d="M222 120V95q28-30 56 0v25z"/></g><path d="M60 100h200v12H60zM90 112h10v28H90zM220 112h10v28h-10z" fill="#d4a64a"/><path d="M140 92h16v8h-16zM168 92h16v8h-16z" fill="#fff"/>'),
+swap:S('#0f3b4a','#d07a4a','<path d="M0 112q160-60 320 0" stroke="#10151f" stroke-width="10" fill="none"/><g fill="#10151f"><circle cx="105" cy="60" r="9"/><path d="M95 72h20l5 26H90z"/><circle cx="215" cy="60" r="9"/><path d="M205 72h20l5 26h-30z"/></g><path d="M130 40h55l-10-9m10 9l-10 9M190 62h-55l10-9m-10 9l10 9" stroke="#fff" stroke-width="4" fill="none"/>'),
+macron:S('#24365e','#e39a7b','<circle cx="230" cy="55" r="22" fill="#ffe2b0"/><path d="M160 12l10 50 28 70h-18q-20-34-40 0h-18l28-70z" fill="#141a2b"/><path d="M136 78h48v6h-48zM146 54h28v5h-28z" fill="#141a2b"/><path d="M0 130h320v10H0z" fill="#141a2b"/>'),
+trade:S('#8fc7e8','#f2d3a0','<path d="M0 105h320v35H0z" fill="#14607f"/><path d="M55 88h215l-22 34H75z" fill="#1b2233"/><path d="M85 66h32v22H85z" fill="#b3263c"/><path d="M119 66h32v22h-32zM153 44h32v22h-32z" fill="#d4a64a"/><path d="M153 66h32v22h-32zM119 44h32v22h-32z" fill="#1f7a4d"/><path d="M187 66h32v22h-32z" fill="#2b4a8c"/><path d="M232 52h22v36h-22z" fill="#fff"/>')};
+const T=(t,x,y,s,f='#fff')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" font-family="sans-serif" text-anchor="middle" fill="${f}">${t}</text>`,P=(d,f='#fff')=>`<path d="${d}" fill="${f}"/>`,up='<path d="M40 110l60-35 40 18 70-55 30 12 40-30" stroke="#7dffb0" stroke-width="7" fill="none"/>',dome=P('M110 70q50-70 100 0zM100 72h120v10H100zM110 84h12v36h-12zM140 84h12v36h-12zM170 84h12v36h-12zM198 84h12v36h-12zM90 122h140v10H90z');
+Object.assign(art,{
+chokepoints:S('#0a3d5c','#1d7a8c',P('M0 0h90l40 55-30 40L0 80zM320 140H190l-10-45 50-40 90-5z','#c9a86a')+P('M135 80h55l-8 16h-40zM150 66h22v14h-22z')),
+repo:S('#0d3b2a','#2c8a5a','<circle cx="160" cy="70" r="45" fill="#d4a64a"/>'+T('₹',160,90,56)+T('%',255,60,40)),
+bills:S('#6b3b12','#d08a3c',dome),
+up:S('#5a2f10','#b5651d',dome+T('₹',160,62,24,'#5a2f10')),
+pak:S('#1a1a24','#4a4a5e',P('M152 70h16v50h-16z','#eee')+P('M160 40q12 18 0 26q-12-8 0-26','#ffc34d')+P('M0 122h320v18H0z','#0c0c12')),
+aus:S('#27364d','#64809c',P('M90 70a25 25 0 0 1 20-40a40 40 0 0 1 75-5a30 30 0 0 1 45 45z','#dde4ee')+P('M165 68l-28 38h20l-12 30 40-44h-22l16-24z','#ffd34d')),
+asia:S('#06281c','#146c4a',up),
+nifty:S('#3a1018','#8c2a3a','<path d="M40 40l55 30 40-12 60 45 35-8 50 30" stroke="#ff9aa8" stroke-width="7" fill="none"/>'),
+fdi:S('#123047','#3c7a9c',P('M110 20h80l25 25v80H110z')+P('M125 55h70v7h-70zM125 75h70v7h-70zM125 95h45v7h-45z','#3c7a9c')),
+mine:S('#2b211a','#7a5a3a',P('M0 140L90 40l70 100zM110 140L220 30l100 110z','#17110c')+P('M205 100q15-35 30 0z','#ffd34d')+P('M198 100h44v8h-44z','#ffd34d')),
+cat:S('#2d1f5e','#6a4fb0',P('M160 30l90 32-90 32-90-32zM110 86q50 30 100 0v26q-50 28-100 0z')+T('CAT',160,69,20,'#2d1f5e')),
+oil:S('#102418','#3d6b3a',P('M120 35h80v90h-80z','#111')+P('M120 58h80v8h-80zM120 98h80v8h-80z','#d4a64a')+T('OIL',160,89,22)),
+fiscal:S('#14402f','#3f9a70',T('−₹',160,92,70)),
+nato:S('#1c2a5c','#4b5fb0',P('M160 18l55 20v35q-8 40-55 55q-47-15-55-55V38z')+T('5',160,95,60,'#1c2a5c')),
+veto:S('#35215c','#7a5cb8',T('VETO',160,82,50)+'<path d="M95 100h130" stroke="#ffd34d" stroke-width="7"/>')});
+const card=(p,h)=>p?`<article data-c="${p.cat}">${art[p.id]||''}<${h}><a href="#${p.id}">${p.title}</a></${h}><p>${p.dek}</p><small>${p.cat}</small></article>`:'';
+function render(){
+ const p=posts.find(x=>'#'+x.id===location.hash);
+ $('page').hidden=!!p;$('story').hidden=!p;
+ if(p){$('story').innerHTML=`<small>${p.cat}</small><h2>${p.title}</h2>${art[p.id]||''}${p.body.map(t=>`<p>${t}</p>`).join('')}${p.src?'<p>Sources: '+p.src.map(s=>`<a class="src" href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')+'</p>':''}<p><a class="src" href="#home">Back to the front page</a></p>`;scrollTo(0,0)}
+ const l=posts.filter(x=>cat==='All'||x.cat===cat);
+ $('lead').innerHTML=card(l[0],'h2');
+ $('side').innerHTML=l.slice(1,7).map(x=>card(x,'h3')).join('');
+ $('more').innerHTML=l.slice(7).map(x=>card(x,'h3')).join('');
+ $('nav').innerHTML=['All',R,'World','Geopolitics','Current affairs','Finance'].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}<b>${posts.filter(x=>c==='All'||x.cat===c).length}</b></button>`).join('');
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;location.hash='home';render()};
+function tick(){$('clocks').innerHTML=[['New Delhi','Asia/Kolkata'],['Kyiv','Europe/Kyiv'],['Moscow','Europe/Moscow'],['New York','America/New_York']].map(([n,z])=>`<span>${n} <b>${new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'})}</b></span>`).join('')}
+addEventListener('hashchange',render);tick();setInterval(tick,15000);render();
+</script>
+</body>
+</html>
